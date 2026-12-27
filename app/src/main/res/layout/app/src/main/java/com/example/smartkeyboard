@@ -1,0 +1,51 @@
+package com.example.smartkeyboard
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
+import android.widget.Button
+import android.widget.RadioGroup
+import android.widget.Switch
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val prefs = getSharedPreferences("SmartKeyboardPrefs", Context.MODE_PRIVATE)
+
+        findViewById<Button>(R.id.btn_enable).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+        }
+
+        findViewById<Button>(R.id.btn_select).setOnClickListener {
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showInputMethodPicker()
+        }
+
+        val themeGroup = findViewById<RadioGroup>(R.id.theme_group)
+        when (prefs.getString("theme", "light")) {
+            "dark" -> themeGroup.check(R.id.theme_dark)
+            "cyber" -> themeGroup.check(R.id.theme_cyber)
+            else -> themeGroup.check(R.id.theme_light)
+        }
+
+        themeGroup.setOnCheckedChangeListener { _, checkedId ->
+            val theme = when (checkedId) {
+                R.id.theme_dark -> "dark"
+                R.id.theme_cyber -> "cyber"
+                else -> "light"
+            }
+            prefs.edit().putString("theme", theme).apply()
+        }
+
+        val switchT9 = findViewById<Switch>(R.id.switch_t9)
+        switchT9.isChecked = prefs.getBoolean("t9_enabled", true)
+        switchT9.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit().putBoolean("t9_enabled", isChecked).apply()
+        }
+    }
+}
