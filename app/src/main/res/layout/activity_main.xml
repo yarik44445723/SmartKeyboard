@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Настройки клавиатуры"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btn_enable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Активировать в системе"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btn_select"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Выбрать по умолчанию"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Тема оформления:"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <RadioGroup
+            android:id="@+id/theme_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+            <RadioButton android:id="@+id/theme_light" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Светлый минимализм"/>
+            <RadioButton android:id="@+id/theme_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Тёмный графит"/>
+            <RadioButton android:id="@+id/theme_cyber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Киберпанк Неон"/>
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/switch_t9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Подсказки слов (Т9)"
+            android:checked="true"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Поле для проверки клавиатуры..."/>
+    </LinearLayout>
+</ScrollView>
